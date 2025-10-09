@@ -1,0 +1,94 @@
+.competencia-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: 2rem;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0b0c2a, #040517);
+  min-height: 100vh;
+  color: white;
+}
+
+.rosco-panel {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  padding: 1rem;
+  width: 45%;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.rosco-container {
+  position: relative;
+  width: 20rem;
+  height: 20rem;
+  margin: 0 auto 1rem auto;
+}
+
+.letter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 1rem;
+  transform: translate(-50%, -50%);
+  background: #222;
+  border: 2px solid #555;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.letter.correct { background: #2ecc71; }
+.letter.wrong { background: #e74c3c; }
+.letter.passed { background: #f1c40f; }
+
+.player-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: #1e90ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 0 15px #00aaff88;
+}
+
+.panel input {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: none;
+  margin-bottom: 0.5rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.buttons button {
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buttons button:nth-child(1) { background: #2ecc71; color: white; }
+.buttons button:nth-child(2) { background: #f1c40f; color: black; }
+.buttons button:nth-child(3) { background: #e74c3c; color: white; }
