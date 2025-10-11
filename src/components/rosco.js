@@ -101,9 +101,9 @@ function RoscoBiblico({ preguntas, jugador, enJuego, onFinalizar, resultadosPrev
           <div className="clue">{preguntas[index].pista}</div>
           <p className="respuesta-correcta">{preguntas[index].respuesta}</p>
           <div className="buttons">
-            <button onClick={() => manejarRespuesta('correcta')}>✅ Correcta</button>
-            <button onClick={() => manejarRespuesta('pasapalabra')}>⚡ Pasapalabra</button>
-            <button onClick={() => manejarRespuesta('incorrecta')}>❌ Incorrecta</button>
+            <button onClick={() => manejarRespuesta('correcta')}>✅ </button>
+            <button onClick={() => manejarRespuesta('pasapalabra')}> Pasapalabra </button>
+            <button onClick={() => manejarRespuesta('incorrecta')}>❌ </button>
           </div>
         </div>
       )}
@@ -117,19 +117,7 @@ export default function Rosco() {
   const [resultados, setResultados] = useState({});
   const [ganador, setGanador] = useState(null);
 
-  const preguntasJugador1 = [
-    { letra: 'A', pista: 'Hermano de Moisés', respuesta: 'Aarón' },
-    { letra: 'B', pista: 'Ciudad donde nació Jesús', respuesta: 'Belén' },
-    { letra: 'C', pista: 'Jesús murió en ella', respuesta: 'Cruz' },
-    { letra: 'D', pista: 'Mujer juez en Israel', respuesta: 'Débora' },
-  ];
-
-  const preguntasJugador2 = [
-    { letra: 'A', pista: 'Primer hombre creado por Dios', respuesta: 'Adán' },
-    { letra: 'B', pista: 'Torre para llegar al cielo', respuesta: 'Babel' },
-    { letra: 'C', pista: 'Primer asesino según la Biblia', respuesta: 'Caín' },
-    { letra: 'D', pista: 'Lugar donde vivían Adán y Eva', respuesta: 'Edén' },
-  ];
+const preguntasJugador1 = [ { letra: 'A', pista: 'Empieza con A: hermano de Moisés y su portavoz.', respuesta: 'Aarón' }, { letra: 'B', pista: 'Empieza con B: ciudad donde nació Jesús.', respuesta: 'Belén' }, { letra: 'C', pista: 'Empieza con C: Jesús murió en ella.', respuesta: 'Cruz' }, { letra: 'D', pista: 'Empieza con D: mujer juez en Israel.', respuesta: 'Débora' }, { letra: 'E', pista: 'Empieza con E: profeta que fue arrebatado al cielo en un carro de fuego.', respuesta: 'Elías' }, { letra: 'F', pista: 'Contiene F: protegió al pueblo de Israel del frío en el desierto', respuesta: 'Columna de Fuego' }, { letra: 'G', pista: 'Empieza con G: lugar donde Jesús fue arrestado.', respuesta: 'Getsemaní' }, { letra: 'I', pista: 'Contiene I: lugar donde José fue esclavo y luego gobernó', respuesta: 'Egipto' }, { letra: 'J', pista: 'Empieza con J: río donde fue bautizado Jesús.', respuesta: 'Jordán' }, { letra: 'L', pista: 'Empieza con L: fue resucitado por Jesús.', respuesta: 'Lázaro' }, { letra: 'M', pista: 'Empieza con M: madre de Jesús.', respuesta: 'María' }, { letra: 'N', pista: 'Empieza con N: general sirio curado de lepra.', respuesta: 'Naamán' }, { letra: 'O', pista: 'Contiene O: nombre del rey que reinó después de David.', respuesta: 'Salomón' }, { letra: 'P', pista: 'Empieza con P: fiesta judía que conmemora la liberación de Egipto.', respuesta: 'Pascua' }, { letra: 'R', pista: 'Empieza con R: madre de Jacob y Esaú.', respuesta: 'Rebeca' }, { letra: 'S', pista: 'Empieza con S: primer rey de Israel.', respuesta: 'Saúl ' }, { letra: 'T', pista: 'Empieza con T: joven discípulo de Pablo al que escribió dos cartas.', respuesta: 'Timoteo' }, { letra: 'U', pista: 'Contiene U: hombre sin pecado.', respuesta: 'Jesús' }, { letra: 'V', pista: 'Contiene V: ave que llevó pan y carne a un profeta en el desierto.', respuesta: 'Cuervo' }, { letra: 'Z', pista: 'Empieza con Z: cobrador de impuestos que se subió a un árbol.', respuesta: 'Zaqueo' }, ]; const preguntasJugador2 = [ { letra: 'A', pista: 'Empieza con A: nombre de un hombre que fue el primero en desobedecer a Dios', respuesta: 'Adán' }, { letra: 'B', pista: 'Empieza con B: torre que los hombres quisieron construir para llegar al cielo.', respuesta: 'Babel' }, { letra: 'C', pista: 'Empieza con C: primer asesino según la Biblia', respuesta: 'Caín' }, { letra: 'D', pista: 'Contiene D: lugar donde Adán y Eva vivían antes del pecado', respuesta: 'Edén' }, { letra: 'E', pista: 'Contiene E: fue lanzado a un foso con leones', respuesta: 'Daniel' }, { letra: 'F', pista: 'Empieza con F: la certeza de lo que se espera, la convicción de lo que no se ve según Hebreos 11:1', respuesta: 'Fe' }, { letra: 'G', pista: 'Empieza con G: nombre del gigante vencido por David', respuesta: 'Goliat' }, { letra: 'I', pista: 'Empieza con I: hijo de Abraham', respuesta: 'Isaac' }, { letra: 'J', pista: 'Contiene J: fue tragado por un gran animal acuatico', respuesta: 'Jonas' }, { letra: 'L', pista: 'Empieza con L: discípulo llamado también Mateo.', respuesta: 'Leví' }, { letra: 'M', pista: 'Empieza con M: abrió el Mar Rojo.', respuesta: 'Moisés' }, { letra: 'N', pista: 'Empieza con N: fue el constructor del arca.', respuesta: 'Noé' }, { letra: 'O', pista: 'Contiene O: lugar donde Jesús oró antes de ser arrestado.', respuesta: 'Monte de los Olivos' }, { letra: 'P', pista: 'Empieza con P: negó a Jesús tres veces.', respuesta: 'Pedro' }, { letra: 'R', pista: 'Empieza con R: mujer moabita, bisabuela del rey David.', respuesta: 'Rut' }, { letra: 'S', pista: 'Empieza con S: ciudad destruida junto con Gomorra.', respuesta: 'Sodoma' }, { letra: 'T', pista: 'Empieza con T: discípulo incrédulo, dudó acerca de la resurrección de Jesús', respuesta: 'Tomás' }, { letra: 'U', pista: 'Contiene U: apóstol traidor que entregó a Jesús.', respuesta: 'Júdas' }, { letra: 'V', pista: 'Empieza con V: palabra que representa la promesa de Dios.', respuesta: 'Verdad' }, { letra: 'Z', pista: 'Empieza con Z: padre de Juan el Bautista.', respuesta: 'Zacarías' }, ];
 
   const comenzarJuego = () => setFase('jugador1');
 
@@ -165,6 +153,16 @@ export default function Rosco() {
         else if (j1.completado && !j2.completado) ganadorFinal = 'Jugador 1';
         else if (!j1.completado && j2.completado) ganadorFinal = 'Jugador 2';
 
+        // Caso 4: ninguno termino 
+          else if (!j1.completado && !j2.completado) {
+              if (j1.correctas > j2.correctas) ganadorFinal = 'Jugador 1';
+              else if (j2.correctas > j1.correctas) ganadorFinal = 'Jugador 2';
+              else {
+                  // desempate por tiempo si hicieron la misma cantidad de correctas
+                  ganadorFinal = j1.tiempo < j2.tiempo ? 'Jugador 1' : j2.tiempo < j1.tiempo ? 'Jugador 2' : 'Empate';
+              }
+          }
+
         setGanador(ganadorFinal);
         setFase('resultado');
       }
@@ -182,7 +180,7 @@ export default function Rosco() {
       {fase === 'inicio' && (
         <div className="inicio-container">
           <h2>Pasapalabra Bíblico</h2>
-          <button onClick={comenzarJuego}>▶️ Comenzar Juego</button>
+          <button onClick={comenzarJuego} className="start-btn">▶️ Comenzar Juego</button>
         </div>
       )}
 

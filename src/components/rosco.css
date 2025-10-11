@@ -1,17 +1,18 @@
-.competencia-container {
+html{
   display: flex;
   flex-direction: column;
   align-items: center;
   font-family: 'Arial Black', sans-serif;
   background: #0b1a2f;
   color: #fff;
-  min-height: 100vh;
-  padding: 2rem;
 }
-
 .inicio-container {
   text-align: center;
-  margin-top: 2rem;
+  margin-top: 75%;
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  align-content: center;
 }
 
 .start-btn {
@@ -121,7 +122,7 @@
 }
 
 .respuesta-correcta {
-  font-size: rem;
+  font-size: 2rem;
   font-weight: bold;
   margin-bottom: 1rem;
   color: #1e90ff;
